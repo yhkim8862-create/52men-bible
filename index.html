@@ -1183,8 +1183,8 @@ function renderRank(){
   var h = '';
   for (var i = 0; i < recs.length; i++){
     var r = recs[i], val = +r[f] || 0, mine = !!(curName && r.name === curName);
-    var medal = (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '');
-    h += '<div class="rrow' + (i < 3 ? ' top' + (i+1) : '') + (mine ? ' me' : '') + '">'
+    var medal = val > 0 ? (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '') : '';
+    h += '<div class="rrow' + (medal ? ' top' + (i+1) : '') + (mine ? ' me' : '') + '">'
       + '<span class="rk">' + (medal || (i + 1)) + '</span>'
       + '<span class="rnm">' + esc(r.name) + (mine ? '<em>나</em>' : '') + '</span>'
       + '<span class="rc">' + numFmt(val) + '절</span>'
